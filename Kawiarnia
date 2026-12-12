@@ -1,0 +1,274 @@
+XML Main:
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EFEBE9"
+    android:orientation="vertical"
+    android:padding="12dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/tytul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#6D4C41"
+        android:padding="10dp"
+        android:text="Kawiarnia Pod Filiżanką"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp" />
+
+    <View
+        android:id="@+id/linia"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:background="#A1887F" />
+
+    <ImageView
+        android:id="@+id/obraz_napoju"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="8dp"
+        android:contentDescription="Obraz napoju"
+        android:scaleType="centerInside"
+        android:src="@drawable/kawa" />
+
+    <EditText
+        android:id="@+id/imie_klienta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Imię klienta..."
+        android:inputType="textPersonName|textCapWords" />
+
+    <TextView
+        android:id="@+id/etykieta_napoj"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Wybierz napój:"
+        android:textColor="#4E342E"
+        android:textSize="16sp" />
+
+    <ListView
+        android:id="@+id/lista_napojow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:divider="#BCAAA4"
+        android:dividerHeight="1dp" />
+
+    <TextView
+        android:id="@+id/cena_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Cena: 0.00 zł"
+        android:textColor="#4E342E"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/ilosc_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:text="Ilość: 1"
+            android:textColor="#4E342E"
+            android:textSize="16sp" />
+
+        <SeekBar
+            android:id="@+id/suwak_ilosc"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="10"
+            android:min="1"
+            android:progress="1" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/zamow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="#6D4C41"
+        android:text="Zamów"
+        android:textColor="#FFFFFF" />
+
+    <TextView
+        android:id="@+id/podsumowanie_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text=""
+        android:textColor="#4E342E"
+        android:textSize="16sp" />
+
+</LinearLayout>
+
+
+XML element:
+
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:padding="8dp"
+    android:textColor="#4E342E"
+    android:textSize="16sp" />
+
+JAVA MAIN:
+
+package com.example.zamawianienapoju;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.ListView;
+import android.widget.SeekBar;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Locale;
+
+public class MainActivity extends AppCompatActivity {
+    ImageView obraz_napoju;
+    EditText imie_klienta;
+    ListView lista_napojow;
+    TextView cena_text;
+    TextView ilosc_text;
+    SeekBar suwak_ilosc;
+    Button zamow;
+    TextView podsumowanie_text;
+
+    int wybranyIndeks = -1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        obraz_napoju = findViewById(R.id.obraz_napoju);
+        imie_klienta = findViewById(R.id.imie_klienta);
+        lista_napojow = findViewById(R.id.lista_napojow);
+        cena_text = findViewById(R.id.cena_text);
+        ilosc_text = findViewById(R.id.ilosc_text);
+        suwak_ilosc = findViewById(R.id.suwak_ilosc);
+        zamow = findViewById(R.id.zamow);
+        podsumowanie_text = findViewById(R.id.podsumowanie_text);
+
+        ArrayList<String> napoje = new ArrayList<>(Arrays.asList(
+                "Espresso",
+                "Americano",
+                "Latte",
+                "Cappuccino",
+                "Czekolada na gorąco"
+        ));
+
+        double[] ceny = {8.00, 10.00, 14.00, 13.00, 12.00};
+
+        // Zadanie dodatkowe: opcjonalne obrazki dla każdego napoju (domyślnie R.drawable.kawa)
+        int[] obrazyNapoju = {
+                R.drawable.kawa,
+                R.drawable.kawa,
+                R.drawable.kawa,
+                R.drawable.kawa,
+                R.drawable.kawa
+        };
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                R.layout.element,
+                napoje
+        );
+        lista_napojow.setAdapter(adapter);
+
+        lista_napojow.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                wybranyIndeks = position;
+                double cenaNapoj = ceny[position];
+                cena_text.setText(String.format(Locale.US, "Cena: %.2f zł", cenaNapoj));
+                obraz_napoju.setImageResource(obrazyNapoju[position]);
+            }
+        });
+
+        suwak_ilosc.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                int ilosc = Math.max(1, progress);
+                ilosc_text.setText("Ilość: " + ilosc);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+
+        zamow.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (wybranyIndeks == -1) {
+                    podsumowanie_text.setText("Wybierz napój z listy");
+                    return;
+                }
+
+                String imie = imie_klienta.getText().toString().trim();
+                if (imie.isEmpty()) {
+                    imie = "Klient";
+                }
+
+                String nazwaNapoj = napoje.get(wybranyIndeks);
+                double cenaNapoj = ceny[wybranyIndeks];
+                int ilosc = Math.max(1, suwak_ilosc.getProgress());
+                double kwota = cenaNapoj * ilosc;
+
+                String podsumowanie = String.format(
+                        Locale.US,
+                        "%s, %s x %d, do zapłaty: %.2f zł",
+                        imie,
+                        nazwaNapoj,
+                        ilosc,
+                        kwota
+                );
+                podsumowanie_text.setText(podsumowanie);
+            }
+        });
+    }
+}
