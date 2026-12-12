@@ -1,0 +1,237 @@
+XML MAIN:
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/main"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="#FFFFFF"
+tools:context=".MainActivity">
+
+<TextView
+    android:id="@+id/tytul"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:background="#3F51B5"
+    android:padding="10dp"
+    android:text="Moja biblioteczka"
+    android:textColor="#FFFFFF"
+    android:textSize="24sp"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent" />
+
+<EditText
+    android:id="@+id/ksiazka_input"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginEnd="8dp"
+    android:hint="Tytuł i autor książki"
+    android:inputType="textCapSentences"
+    app:layout_constraintEnd_toStartOf="@id/dodaj"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/tytul" />
+
+<ImageButton
+    android:id="@+id/dodaj"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginEnd="8dp"
+    android:backgroundTint="#3F51B5"
+    android:contentDescription="Dodaj"
+    android:src="@android:drawable/ic_input_add"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/tytul"
+    app:tint="#FFFFFF" />
+
+<ListView
+    android:id="@+id/lista"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginEnd="8dp"
+    android:background="#E8EAF6"
+    android:divider="#FFFFFF"
+    android:dividerHeight="3dp"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/ksiazka_input" />
+
+<TextView
+    android:id="@+id/wybrana_pozycja"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginTop="12dp"
+    android:layout_marginEnd="8dp"
+    android:text="Wybrana pozycja: brak"
+    android:textColor="#1A237E"
+    android:textSize="16sp"
+    android:textStyle="bold"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/lista" />
+
+<Button
+    android:id="@+id/zmien"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginTop="12dp"
+    android:backgroundTint="#3F51B5"
+    android:text="Zmień"
+    android:textColor="#FFFFFF"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/wybrana_pozycja" />
+
+<Button
+    android:id="@+id/usun"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:layout_marginEnd="8dp"
+    android:backgroundTint="#3F51B5"
+    android:text="Usuń"
+    android:textColor="#FFFFFF"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/wybrana_pozycja" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+XML ELEMENT:
+
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="10dp"
+    android:textColor="#1A237E"
+    android:textSize="16sp" />
+
+MAIN JAVA:
+
+package com.example.mojabiblioteczka;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.ListView;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+
+public class MainActivity extends AppCompatActivity {
+    EditText ksiazka_input;
+    ImageButton dodaj;
+    ListView lista;
+    TextView wybrana_pozycja;
+    Button zmien;
+    Button usun;
+
+    int wybranyElement = -1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        ksiazka_input = findViewById(R.id.ksiazka_input);
+        dodaj = findViewById(R.id.dodaj);
+        lista = findViewById(R.id.lista);
+        wybrana_pozycja = findViewById(R.id.wybrana_pozycja);
+        zmien = findViewById(R.id.zmien);
+        usun = findViewById(R.id.usun);
+
+        ArrayList<String> lista_ksiazek = new ArrayList<>(Arrays.asList(
+                "Pan Tadeusz - A. Mickiewicz",
+                "Lalka - B. Prus",
+                "Quo Vadis - H. Sienkiewicz",
+                "Ferdydurke - W. Gombrowicz"
+        ));
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                R.layout.element,
+                lista_ksiazek
+        );
+        lista.setAdapter(adapter);
+
+        lista.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                wybranyElement = position;
+                String tekst = lista_ksiazek.get(position);
+                wybrana_pozycja.setText("Wybrana pozycja: " + (position + 1) + ". " + tekst);
+                ksiazka_input.setText(tekst);
+            }
+        });
+
+        dodaj.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String nowaKsiazka = ksiazka_input.getText().toString().trim();
+                if (!nowaKsiazka.isEmpty() && !lista_ksiazek.contains(nowaKsiazka)) {
+                    lista_ksiazek.add(nowaKsiazka);
+                    adapter.notifyDataSetChanged();
+                    ksiazka_input.setText("");
+                } else if (lista_ksiazek.contains(nowaKsiazka)) {
+                    ksiazka_input.setError("Ta książka jest już na liście");
+                }
+            }
+        });
+
+        zmien.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String nowyTekst = ksiazka_input.getText().toString().trim();
+                if (wybranyElement != -1 && !nowyTekst.isEmpty()) {
+                    lista_ksiazek.set(wybranyElement, nowyTekst);
+                    adapter.notifyDataSetChanged();
+                    wyczyscWybor();
+                }
+            }
+        });
+
+        usun.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (wybranyElement != -1 && wybranyElement < lista_ksiazek.size()) {
+                    lista_ksiazek.remove(wybranyElement);
+                    adapter.notifyDataSetChanged();
+                    wyczyscWybor();
+                }
+            }
+        });
+    }
+
+    private void wyczyscWybor() {
+        ksiazka_input.setText("");
+        wybranyElement = -1;
+        wybrana_pozycja.setText("Wybrana pozycja: brak");
+    }
+}
