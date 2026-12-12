@@ -1,0 +1,232 @@
+XML:
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:background="#C6F8C6">
+
+    <TextView
+        android:id="@+id/tytul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Wizyta u weterynarza"
+        android:textSize="32sp"
+        android:padding="10dp"
+        android:background="#2E8B57"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/wlasciciel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Imię i nazwisko właściciela"
+        app:layout_constraintTop_toBottomOf="@id/tytul"
+        app:layout_constraintLeft_toLeftOf="@id/tytul"
+        android:inputType="text"
+        />
+
+    <TextView
+        android:id="@+id/text_gatunek"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Gatunek"
+        android:textSize="16sp"
+        app:layout_constraintLeft_toLeftOf="@id/wlasciciel"
+        app:layout_constraintTop_toBottomOf="@id/wlasciciel"
+        />
+    <ListView
+        android:id="@+id/lista"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintLeft_toLeftOf="@id/text_gatunek"
+        app:layout_constraintTop_toBottomOf="@id/text_gatunek"
+        />
+    <TextView
+        android:id="@+id/ile_lat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintLeft_toLeftOf="@id/lista"
+        app:layout_constraintTop_toBottomOf="@id/lista"
+        android:text="Ile ma lat? 0"
+        android:textSize="16sp"
+        />
+    <SeekBar
+        android:id="@+id/lata"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:min="0"
+        android:max="20"
+        android:progress="0"
+        app:layout_constraintLeft_toRightOf="@id/ile_lat"
+        app:layout_constraintTop_toTopOf="@id/ile_lat"
+        app:layout_constraintRight_toRightOf="parent"
+        />
+    <EditText
+        android:id="@+id/cel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/ile_lat"
+        app:layout_constraintLeft_toLeftOf="@id/ile_lat"
+        android:hint="Cel wizyty"
+        android:inputType="text"
+        />
+    <EditText
+        android:id="@+id/godzina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:inputType="text"
+        android:hint="16:00"
+        app:layout_constraintTop_toBottomOf="@id/cel"
+        app:layout_constraintLeft_toLeftOf="@id/cel"
+        />
+    <Button
+        android:id="@+id/ok"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="OK"
+        app:layout_constraintLeft_toLeftOf="@id/godzina"
+        app:layout_constraintTop_toBottomOf="@id/godzina"
+        app:cornerRadius="0dp"
+        />
+    <TextView
+        android:id="@+id/rezerwacja"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tu będzie rezerwacja"
+        app:layout_constraintTop_toBottomOf="@id/ok"
+        app:layout_constraintLeft_toLeftOf="@id/ok"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+XML element
+
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:textSize="14sp"
+    android:textColor="#FF0000"
+    android:gravity="center"
+    android:padding="10dp"
+    >
+
+</TextView>
+
+JAVA MAIN
+
+package com.example.weterynarz;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ListView;
+import android.widget.SeekBar;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+
+public class MainActivity extends AppCompatActivity {
+    EditText wlasciciel;
+    ListView lista;
+    TextView ile_lat;
+    SeekBar lata;
+    EditText cel;
+    EditText godzina;
+    Button ok;
+    TextView rezerwacja;
+    String wybranyGatunek="Kot";
+
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        wlasciciel=findViewById(R.id.wlasciciel);
+        lista=findViewById(R.id.lista);
+        ile_lat=findViewById(R.id.ile_lat);
+        lata=findViewById(R.id.lata);
+        cel=findViewById(R.id.cel);
+        godzina=findViewById(R.id.godzina);
+        ok=findViewById(R.id.ok);
+        rezerwacja=findViewById(R.id.rezerwacja);
+
+        /*ArrayList<String> listaGatunkow=new ArrayList<>();
+        listaGatunkow.add("Pies");
+        listaGatunkow.add("Kot");
+        listaGatunkow.add("Świnka morska");*/
+
+        ArrayList<String> listaGatunkow=new ArrayList<>(Arrays.asList("Pies","Kot","Świnka morska"));
+        //ArrayAdapter adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1,listaGatunkow);
+        ArrayAdapter adapter = new ArrayAdapter<String>(this, R.layout.element,listaGatunkow);
+        lista.setAdapter(adapter);
+
+        lista.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int i, long id) {
+                if (i==0){
+                    lata.setMax(18);
+                    wybranyGatunek="Pies";
+                }else if(i==1){
+                    lata.setMax(20);
+                    wybranyGatunek="Kot";
+                }else if(i==2){
+                    lata.setMax(9);
+                    wybranyGatunek="Świnka morska";
+                }
+            }
+        });
+        lata.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int i, boolean fromUser) {
+                ile_lat.setText("Ile ma lat? "+i);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+
+            }
+        });
+        ok.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String rezerwacjaStr=wlasciciel.getText().toString();
+                rezerwacjaStr+=" "+wybranyGatunek ;
+                rezerwacjaStr+=" "+lata.getProgress();
+                rezerwacjaStr+=" "+cel.getText().toString();
+                rezerwacjaStr+=" "+godzina.getText().toString();
+                rezerwacja.setText(rezerwacjaStr);
+            }
+        });
+
+    }
+}
