@@ -1,0 +1,754 @@
+XML 
+
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    >
+
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+
+    <TextView
+        android:id="@+id/tytul"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Projektant koszulki"
+        android:gravity="center_horizontal"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <View
+        android:id="@+id/podglad_koloru"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        app:layout_constraintTop_toBottomOf="@id/tytul"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+
+        android:background="#FFFFFF"
+        android:backgroundTintMode="add"
+
+        />
+    <TextView
+        android:id="@+id/podglad_napisu"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        app:layout_constraintTop_toTopOf="@id/podglad_koloru"
+        app:layout_constraintLeft_toLeftOf="@id/podglad_koloru"
+        android:text="Ekipa 2026"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+
+        />
+    <TextView
+        android:id="@+id/tytul_kolor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Kolor"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/podglad_koloru"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:textSize="18sp"
+        />
+    <TextView
+        android:id="@+id/napis_R"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="R: 255"
+        app:layout_constraintTop_toBottomOf="@id/tytul_kolor"
+        app:layout_constraintLeft_toLeftOf="@id/tytul_kolor"
+        />
+    <SeekBar
+        android:id="@+id/suwak_R"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/tytul_kolor"
+        app:layout_constraintLeft_toRightOf="@id/napis_R"
+        app:layout_constraintRight_toRightOf="parent"
+        android:progress="255"
+        android:min="0"
+        android:max="255"
+        />
+    <TextView
+        android:id="@+id/napis_G"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="G: 255"
+        app:layout_constraintTop_toBottomOf="@id/napis_R"
+        app:layout_constraintLeft_toLeftOf="@id/napis_R"
+        />
+    <SeekBar
+        android:id="@+id/suwak_G"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/napis_R"
+        app:layout_constraintLeft_toRightOf="@id/napis_G"
+        app:layout_constraintRight_toRightOf="parent"
+        android:progress="255"
+        android:min="0"
+        android:max="255"
+        />
+    <TextView
+        android:id="@+id/napis_B"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="B: 255"
+        app:layout_constraintTop_toBottomOf="@id/napis_G"
+        app:layout_constraintLeft_toLeftOf="@id/napis_G"
+        />
+    <SeekBar
+        android:id="@+id/suwak_B"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/napis_G"
+        app:layout_constraintLeft_toRightOf="@id/napis_B"
+        app:layout_constraintRight_toRightOf="parent"
+        android:progress="255"
+        android:min="0"
+        android:max="255"
+        />
+    <TextView
+        android:id="@+id/napis_kolor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Kod koloru: #FFFFFF"
+        app:layout_constraintTop_toBottomOf="@id/napis_B"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        />
+    <ImageButton
+        android:id="@+id/losuj"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        app:layout_constraintTop_toBottomOf="@id/suwak_B"
+        app:layout_constraintLeft_toRightOf="@id/napis_kolor"
+        android:background="@drawable/ic_losuj"
+        />
+    <TextView
+        android:id="@+id/kroj_tytul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Krój"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/losuj"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:textSize="18sp"
+        />
+    <RadioGroup
+        android:id="@+id/kroj"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/kroj_tytul"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:orientation="horizontal"
+        >
+        <RadioButton
+            android:id="@+id/meski"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Męski"
+            />
+        <RadioButton
+            android:id="@+id/damski"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Damski"
+            />
+        <RadioButton
+            android:id="@+id/dzieciecy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Dziecięcy"
+            />
+    </RadioGroup>
+    <TextView
+        android:id="@+id/tytul_rozmiar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/kroj"
+        app:layout_constraintLeft_toLeftOf="@id/kroj"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:text="Rozmiar"
+        />
+    <RadioGroup
+        android:id="@+id/rozmiar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/tytul_rozmiar"
+        app:layout_constraintLeft_toLeftOf="@id/kroj"
+        android:orientation="horizontal"
+        >
+        <RadioButton
+            android:id="@+id/rozmiar_xs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="XS"
+            />
+        <RadioButton
+            android:id="@+id/rozmiar_s"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="S"
+            />
+        <RadioButton
+            android:id="@+id/rozmiar_m"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="M"
+            />
+        <RadioButton
+            android:id="@+id/rozmiar_l"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="L"
+            />
+        <RadioButton
+            android:id="@+id/rozmiar_xl"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="XL"
+            />
+        <RadioButton
+            android:id="@+id/rozmiar_xxl"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="XXL"
+            />
+
+    </RadioGroup>
+    <Switch
+        android:id="@+id/wlasny_napis"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/rozmiar"
+        app:layout_constraintLeft_toLeftOf="@id/rozmiar"
+        android:text="Własny Napis"
+        />
+    <EditText
+        android:id="@+id/podaj_napis"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/wlasny_napis"
+        app:layout_constraintLeft_toLeftOf="@id/wlasny_napis"
+        android:maxLength="20"
+        android:visibility="invisible"
+        android:hint="Podaj napis..."
+        />
+    <TextView
+        android:id="@+id/wielkosc_napisu_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/podaj_napis"
+        app:layout_constraintLeft_toLeftOf="@id/podaj_napis"
+        android:text="Wielkość napisu: 20"
+        android:visibility="invisible"
+        />
+    <SeekBar
+        android:id="@+id/suwak_wielkosc"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/podaj_napis"
+        app:layout_constraintLeft_toRightOf="@id/wielkosc_napisu_text"
+        app:layout_constraintRight_toRightOf="parent"
+        android:progress="20"
+        android:max="40"
+        android:min="12"
+        android:visibility="invisible"
+        />
+    <TextView
+        android:id="@+id/tytul_jakosc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Jakość nadruku"
+        android:gravity="center"
+        android:textSize="18sp"
+        app:layout_constraintTop_toBottomOf="@id/suwak_wielkosc"
+        app:layout_constraintLeft_toLeftOf="@id/wielkosc_napisu_text"
+
+        />
+    <RatingBar
+        android:id="@+id/jakosc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:numStars="3"
+        android:stepSize="1"
+        android:progress="1"
+        app:layout_constraintTop_toBottomOf="@id/tytul_jakosc"
+        app:layout_constraintLeft_toLeftOf="@id/tytul_jakosc"
+        />
+    <TextView
+        android:id="@+id/jakosc_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Standard"
+        app:layout_constraintTop_toBottomOf="@id/tytul_jakosc"
+        app:layout_constraintLeft_toRightOf="@id/jakosc"
+        />
+    <TextView
+        android:id="@+id/tytul_opcje"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Opcje dodatkowe"
+        android:textSize="18sp"
+        app:layout_constraintTop_toBottomOf="@id/jakosc"
+        app:layout_constraintLeft_toLeftOf="@id/jakosc"
+        />
+    <CheckBox
+        android:id="@+id/bawelna"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bawełna organiczna (+15zł)"
+        app:layout_constraintTop_toBottomOf="@id/tytul_opcje"
+        app:layout_constraintLeft_toLeftOf="@id/tytul_opcje"
+        />
+    <CheckBox
+        android:id="@+id/prezent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Pakowanie na prezent (+10zł)"
+        app:layout_constraintTop_toBottomOf="@id/bawelna"
+        app:layout_constraintLeft_toLeftOf="@id/bawelna"
+        />
+    <CheckBox
+        android:id="@+id/wysylka"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ekspresowa wysyłka (+20zł)"
+        app:layout_constraintTop_toBottomOf="@id/prezent"
+        app:layout_constraintLeft_toLeftOf="@id/prezent"
+        />
+    <TextView
+        android:id="@+id/liczba_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/wysylka"
+        app:layout_constraintLeft_toLeftOf="@id/wysylka"
+        android:text="Liczba sztuk: 1"
+        />
+    <SeekBar
+        android:id="@+id/suwak_ilosc"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:progress="1"
+        android:min="1"
+        android:max="20"
+        app:layout_constraintTop_toBottomOf="@id/wysylka"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintLeft_toRightOf="@id/liczba_text"
+        />
+    <Button
+        android:id="@+id/zamow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ZAMÓW"
+        app:layout_constraintTop_toBottomOf="@id/liczba_text"
+        app:layout_constraintLeft_toLeftOf="@id/liczba_text"
+        app:layout_constraintRight_toRightOf="@id/suwak_ilosc"
+        />
+    <TextView
+        android:id="@+id/podsumowanie_tytul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Podsumowanie zamówienia"
+        android:textSize="18sp"
+        app:layout_constraintTop_toBottomOf="@id/zamow"
+        app:layout_constraintLeft_toLeftOf="@id/liczba_text"
+        />
+    <TextView
+        android:id="@+id/podsumowanie_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        app:layout_constraintTop_toBottomOf="@id/podsumowanie_tytul"
+        app:layout_constraintLeft_toLeftOf="@id/podsumowanie_tytul"
+        />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
+
+
+JAVA MAIN:
+
+package com.example.projektantkoszulki;
+
+import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
+
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.RatingBar;
+import android.widget.SeekBar;
+import android.widget.Switch;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
+
+public class MainActivity extends AppCompatActivity {
+    TextView podglad_napisu,napis_R, napis_G, napis_B, napis_kolor, wielkosc_napisu_text,jakosc_text,liczba_text,podsumowanie_text;
+    View podglad_koloru;
+    SeekBar suwak_R, suwak_G, suwak_B, suwak_wielkosc,suwak_ilosc;
+    ImageButton losuj;
+    RadioGroup kroj, rozmiar;
+    RadioButton dzieciecy, xl, xxl;
+    Switch wlasny_napis;
+    RatingBar jakosc;
+    CheckBox bawelna, prezent, wysylka;
+    Button zamow;
+    EditText podaj_napis;
+    String red_hex="00", green_hex="00",blue_hex="00", color_hex="#"+red_hex+green_hex+blue_hex, krojStr, rozmiarStr;
+    Integer red=255, green=255, blue=255;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        podglad_koloru=findViewById(R.id.podglad_koloru);
+        podglad_napisu=findViewById(R.id.podglad_napisu);
+        napis_R=findViewById(R.id.napis_R);
+        napis_G=findViewById(R.id.napis_G);
+        napis_B=findViewById(R.id.napis_B);
+        suwak_R=findViewById(R.id.suwak_R);
+        suwak_G=findViewById(R.id.suwak_G);
+        suwak_B=findViewById(R.id.suwak_B);
+        napis_kolor=findViewById(R.id.napis_kolor);
+        losuj=findViewById(R.id.losuj);
+        wlasny_napis=findViewById(R.id.wlasny_napis);
+        podaj_napis=findViewById(R.id.podaj_napis);
+        wielkosc_napisu_text=findViewById(R.id.wielkosc_napisu_text);
+        suwak_wielkosc=findViewById(R.id.suwak_wielkosc);
+        kroj=findViewById(R.id.kroj);
+        dzieciecy=findViewById(R.id.dzieciecy);
+        xl = findViewById(R.id.rozmiar_xl);
+        xxl = findViewById(R.id.rozmiar_xxl);
+        rozmiar=findViewById(R.id.rozmiar);
+        jakosc=findViewById(R.id.jakosc);
+        jakosc_text=findViewById(R.id.jakosc_text);
+        suwak_ilosc=findViewById(R.id.suwak_ilosc);
+        liczba_text=findViewById(R.id.liczba_text);
+        bawelna=findViewById(R.id.bawelna);
+        prezent=findViewById(R.id.prezent);
+        wysylka=findViewById(R.id.wysylka);
+        zamow=findViewById(R.id.zamow);
+        podsumowanie_text=findViewById(R.id.podsumowanie_text);
+
+        wlasny_napis.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(@NonNull CompoundButton buttonView, boolean isChecked) {
+                if (wlasny_napis.isChecked()){
+                    podaj_napis.setVisibility(VISIBLE);
+                    wielkosc_napisu_text.setVisibility(VISIBLE);
+                    suwak_wielkosc.setVisibility(VISIBLE);
+                }else{
+                    podaj_napis.setVisibility(INVISIBLE);
+                    wielkosc_napisu_text.setVisibility(INVISIBLE);
+                    suwak_wielkosc.setVisibility(INVISIBLE);
+                }
+            }
+        });
+
+        suwak_wielkosc.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                Integer wielkosc_czcionki=suwak_wielkosc.getProgress();
+                wielkosc_napisu_text.setText("Wielkosc napisu: "+wielkosc_czcionki.toString());
+                podglad_napisu.setTextSize(wielkosc_czcionki);
+                podglad_napisu.setText(podaj_napis.getText().toString());
+
+            }
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+
+        suwak_R.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                red=suwak_R.getProgress();
+                red_hex=Integer.toHexString(red);
+                napis_R.setText("R: "+red.toString());
+                color_hex="#"+red_hex+green_hex+blue_hex;
+                napis_kolor.setText("Kod koloru: "+color_hex);
+                podglad_koloru.setBackgroundColor(Color.rgb(red,green,blue));
+                if (red+green+blue<200){
+                    podglad_napisu.setTextColor(Color.rgb(255,255,255));
+                }else{
+                    podglad_napisu.setTextColor(Color.rgb(0,0,0));
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+
+            }
+        });
+        suwak_G.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                green=suwak_G.getProgress();
+                green_hex=Integer.toHexString(green);
+                napis_G.setText("G: "+green.toString());
+                color_hex="#"+red_hex+green_hex+blue_hex;
+                napis_kolor.setText("Kod koloru: "+color_hex);
+                podglad_koloru.setBackgroundColor(Color.rgb(red,green,blue));
+                if (red+green+blue<200){
+                    podglad_napisu.setTextColor(Color.rgb(255,255,255));
+                }else{
+                    podglad_napisu.setTextColor(Color.rgb(0,0,0));
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+
+            }
+        });
+        suwak_B.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                blue=suwak_B.getProgress();
+                blue_hex=Integer.toHexString(blue);
+                napis_B.setText("B: "+blue.toString());
+                color_hex="#"+red_hex+green_hex+blue_hex;
+                napis_kolor.setText("Kod koloru: "+color_hex);
+                podglad_koloru.setBackgroundColor(Color.rgb(red,green,blue));
+                if (red+green+blue<200){
+                    podglad_napisu.setTextColor(Color.rgb(255,255,255));
+                }else{
+                    podglad_napisu.setTextColor(Color.rgb(0,0,0));
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+
+            }
+        });
+        losuj.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                red=ThreadLocalRandom.current().nextInt(0, 255 + 1);
+                green= ThreadLocalRandom.current().nextInt(0, 255 + 1);
+                blue=ThreadLocalRandom.current().nextInt(0, 255 + 1);
+                red_hex=Integer.toHexString(red);
+                napis_R.setText("R: "+red.toString());
+
+                green_hex=Integer.toHexString(green);
+                napis_G.setText("G: "+green.toString());
+
+                blue_hex=Integer.toHexString(blue);
+                napis_B.setText("B: "+blue.toString());
+
+                color_hex="#"+red_hex+green_hex+blue_hex;
+                napis_kolor.setText("Kod koloru: "+color_hex);
+                podglad_koloru.setBackgroundColor(Color.rgb(red,green,blue));
+                if (red+green+blue<200){
+                    podglad_napisu.setTextColor(Color.rgb(255,255,255));
+                }else{
+                    podglad_napisu.setTextColor(Color.rgb(0,0,0));
+                }
+
+            }
+        });
+        kroj.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup grupa_kroj, int checkedId) {if (checkedId != View.NO_ID) {
+                RadioButton selectedButton = grupa_kroj.findViewById(checkedId);
+                if (selectedButton != null) {
+                    krojStr = selectedButton.getText().toString();
+                }
+            } else {
+                krojStr = "";
+            }
+                boolean czyDzieciecy = (checkedId == R.id.dzieciecy);
+                xl.setEnabled(!czyDzieciecy);
+                xxl.setEnabled(!czyDzieciecy);
+
+                if (czyDzieciecy) {
+                    int checkedRozmiarId = rozmiar.getCheckedRadioButtonId();
+                    if (checkedRozmiarId == R.id.rozmiar_xl || checkedRozmiarId == R.id.rozmiar_xxl) {
+                        rozmiar.clearCheck();
+                    }
+                }
+            }
+
+        });
+
+        rozmiar.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(@NonNull RadioGroup groupa_rozmiar, int checkedId) {
+                RadioButton wybrany_rozmiar = groupa_rozmiar.findViewById(checkedId);
+                if (wybrany_rozmiar!=null){
+                    rozmiarStr=wybrany_rozmiar.getText().toString();
+                }else{
+                    rozmiarStr="";
+                }
+            }
+        });
+
+        jakosc.setOnRatingBarChangeListener(new RatingBar.OnRatingBarChangeListener() {
+            @Override
+            public void onRatingChanged(RatingBar ratingBar, float rating, boolean fromUser) {
+                Integer jakoscVal= (int) rating;
+                if (jakoscVal==1){
+                    jakosc_text.setText("Standard");
+                }else if(jakoscVal==2){
+                    jakosc_text.setText("Premium");
+                }else if(jakoscVal==3){
+                    jakosc_text.setText("Deluxe");
+                }
+            }
+        });
+
+        suwak_ilosc.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                Integer ilosc=suwak_ilosc.getProgress();
+                liczba_text.setText("Liczba sztuk: "+ilosc.toString());
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+
+            }
+        });
+        zamow.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Integer ilosc = suwak_ilosc.getProgress();
+                if (ilosc < 1) {
+                    ilosc = 1;
+                }
+
+                Double cenaZaSztuke = 49.0;
+                if (kroj.getCheckedRadioButtonId() == R.id.dzieciecy) {
+                    cenaZaSztuke = 39.0;
+                }
+
+                if (wlasny_napis.isChecked()) {
+                    cenaZaSztuke += 12.0;
+                }
+                if (bawelna.isChecked()) {
+                    cenaZaSztuke += 15.0;
+                }
+                if (prezent.isChecked()) {
+                    cenaZaSztuke += 10.0;
+                }
+
+                String jakoscStr = jakosc_text.getText().toString();
+                if (jakoscStr.equals("Premium")) {
+                    cenaZaSztuke += 8.0;
+                } else if (jakoscStr.equals("Deluxe")) {
+                    cenaZaSztuke += 16.0;
+                }
+
+                Double kwota = cenaZaSztuke * ilosc;
+
+                if (ilosc >= 10) {
+                    kwota = kwota * 0.85;
+                }
+
+                if (wysylka.isChecked()) {
+                    kwota += 20.0;
+                }
+
+                String podsumowanieStr = "";
+                podsumowanieStr += "Krój i rozmiar: " + krojStr + ", " + rozmiarStr + "\n";
+                podsumowanieStr += "Kolor: " + color_hex + "\n";
+
+                if (wlasny_napis.isChecked()) {
+                    podsumowanieStr += "Napis: " + podaj_napis.getText().toString() + "\n";
+                } else {
+                    podsumowanieStr += "Napis: Ekipa 2026\n";
+                }
+
+                podsumowanieStr += "Jakość nadruku: " + jakoscStr + "\n";
+                podsumowanieStr += "Liczba sztuk: " + ilosc.toString() + "\n";
+
+                if (bawelna.isChecked()) {
+                    podsumowanieStr += "Bawełna organiczna: tak (+15zł)\n";
+                }
+                if (prezent.isChecked()) {
+                    podsumowanieStr += "Pakowanie na prezent: tak (+10zł)\n";
+                }
+                if (wysylka.isChecked()) {
+                    podsumowanieStr += "Ekspresowa wysyłka: tak (+20 zł)\n";
+                }
+                if (ilosc >= 10) {
+                    podsumowanieStr += "Rabat 15% naliczony\n";
+                }
+
+                podsumowanieStr += "Do zapłaty: " + kwota.toString() + " zł";
+
+                podsumowanie_text.setText(podsumowanieStr);
+            }
+
+
+
+
+        });
+
+
+
+    }
+}
